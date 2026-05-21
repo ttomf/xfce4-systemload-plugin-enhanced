@@ -186,11 +186,27 @@ void read_disk(SysLoad* load) {
 }
 
 void read_battery(SysLoad* load) {
-  FILE* fd = fopen("/sys/class/power_supply/BAT1/capacity", "r");
-  if (fd == NULL)
+  load->battery_level = 0;
+  GDir* dir = g_dir_open("/sys/class/power_supply", 0, NULL);
+  if (!dir)
     return;
-  fscanf(fd, "%u", &load->battery_level);
-  fclose(fd);
+
+  const gchar* name;
+  while ((name = g_dir_read_name(dir))) {
+    if (g_str_has_prefix(name, "BAT")) {
+      char path[256];
+      snprintf(path, sizeof(path), "/sys/class/power_supply/%s/capacity", name);
+      FILE* fd = fopen(path, "r");
+      if (fd) {
+        if (fscanf(fd, "%u", &load->battery_level) == 1) {
+          fclose(fd);
+          break;
+        }
+        fclose(fd);
+      }
+    }
+  }
+  g_dir_close(dir);
 }
 
 void read_all(SysLoad* load) {
