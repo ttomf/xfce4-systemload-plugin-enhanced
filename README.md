@@ -17,7 +17,6 @@ sudo apt install build-essential pkg-config libgtk-3-dev libxfce4panel-2.0-dev l
 ```bash
 sudo pacman -S base-devel pkgconf gtk3 xfce4-panel cuda
 ```
-*(Note: `cuda` is needed for `nvml.h`. If you don't have an NVIDIA GPU or don't want GPU monitoring, you might need to modify the Makefile.)*
 
 ### Fedora
 ```bash
@@ -25,8 +24,7 @@ sudo dnf install gcc make pkgconfig gtk3-devel xfce4-panel-devel nvidia-ml-devel
 ```
 *(Note: `nvidia-ml-devel` is available in RPM Fusion.)*
 
-The plugin also attempts to open the `resources` application (a system monitor) when clicked. You may want to install it as well:
-- **Ubuntu/Arch/Fedora:** Look for the `resources` package or install it via Flatpak (`build.phi.Resources`).
+Also, the plugin attempts to open the `resources` application (a system monitor) when clicked. You may want to install it as well.
 
 ## Build
 To build the plugin, run:
