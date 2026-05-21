@@ -1,0 +1,9 @@
+[Xfce Panel]
+Type=X-XFCE-PanelPlugin
+Encoding=UTF-8
+Name=Systemload Enhanced
+Comment=Enhanced system load plugin for XFCE panel
+Icon=org.xfce.panel.systemload
+X-XFCE-Module=systemload-enhanced
+X-XFCE-Internal=false
+X-XFCE-API=2.0
