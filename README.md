@@ -8,17 +8,17 @@ git clone https://github.com/ttomf/xfce4-systemload-plugin-enhanced.git
 ```
 Install the following dependencies:
 
-### Ubuntu
+#### Ubuntu
 ```bash
 sudo apt install build-essential pkg-config libgtk-3-dev libxfce4panel-2.0-dev libnvidia-ml-dev
 ```
 
-### Arch Linux
+#### Arch Linux
 ```bash
 sudo pacman -S base-devel pkgconf gtk3 xfce4-panel cuda
 ```
 
-### Fedora
+#### Fedora
 ```bash
 sudo dnf install gcc make pkgconfig gtk3-devel xfce4-panel-devel nvidia-ml-devel
 ```
@@ -26,13 +26,10 @@ sudo dnf install gcc make pkgconfig gtk3-devel xfce4-panel-devel nvidia-ml-devel
 
 Also, the plugin attempts to open the `resources` application (a system monitor) when clicked. You may want to install it as well.
 
-## Build
 To build the plugin, run:
 ```bash
 make build
 ```
-
-## Installation
 To install the plugin for the current user:
 ```bash
 make install
