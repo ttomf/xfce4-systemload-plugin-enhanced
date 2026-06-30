@@ -1,6 +1,9 @@
 # Xfce4 System Load Plugin Enhanced
 This is an enhanced version of the Xfce4 system load plugin for Xfce4 panel, created from scratch.
 
+> [!NOTE]
+> This is a hobby project, tested only on my Arch Linux setup with RTX 5060. It may not work on other configurations.
+
 ## Installation
 Clone this repository:
 ```bash
