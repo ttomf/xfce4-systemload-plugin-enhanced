@@ -1,3 +1,6 @@
+#ifndef READ_H
+#define READ_H
+
 #include <libxfce4panel/libxfce4panel.h>
 #include <nvml.h>
 
@@ -150,8 +153,8 @@ void read_disk(SysLoad* load) {
   if (fd == NULL)
     return;
 
-  guint64 read_sectors = 0;
-  guint64 write_sectors = 0;
+  guint64 total_read = 0;
+  guint64 total_write = 0;
 
   char line[512];
   while (fgets(line, sizeof(line), fd)) {
@@ -169,19 +172,30 @@ void read_disk(SysLoad* load) {
       continue;
     if (strchr(name, 'p') != NULL)
       continue;
-    read_sectors += r3;
-    write_sectors += w3;
+
+    char spath[256];
+    snprintf(spath, sizeof(spath), "/sys/class/block/%s/queue/hw_sector_size",
+             name);
+    FILE* sf = fopen(spath, "r");
+    guint sz = 512;
+    if (sf) {
+      unsigned int val = 0;
+      fscanf(sf, "%u", &val);
+      if (val > 0)
+        sz = val;
+      fclose(sf);
+    }
+    total_read += r3 * sz;
+    total_write += w3 * sz;
   }
   fclose(fd);
 
   guint64 now = g_get_monotonic_time();
   double dt = (old_time == 0) ? 1.0 : (now - old_time) / 1000000.0;
-  guint64 read_bytes = (read_sectors - old_read) * 512;
-  guint64 write_bytes = (write_sectors - old_write) * 512;
-  load->disk_read = read_bytes / 1024.0 / dt;
-  load->disk_write = write_bytes / 1024.0 / dt;
-  old_read = read_sectors;
-  old_write = write_sectors;
+  load->disk_read = (total_read - old_read) / 1024.0 / dt;
+  load->disk_write = (total_write - old_write) / 1024.0 / dt;
+  old_read = total_read;
+  old_write = total_write;
   old_time = now;
 }
 
@@ -217,3 +231,5 @@ void read_all(SysLoad* load) {
   read_disk(load);
   read_battery(load);
 }
+
+#endif
